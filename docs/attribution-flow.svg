@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Attribution flow: a transaction hash is decoded, receipts and block N-1 and N balances are read, payer logs are decoded, invariants are checked, and the transaction is classified as sponsored success, target reverted, declined sender paid, or unresolved.">
+  <style>
+    .paper { fill: #F4F1EA; }
+    .box { fill: #FAF8F3; stroke: #161616; stroke-width: 1.25; }
+    .ink { fill: #161616; font-family: 'IBM Plex Mono', monospace; }
+    .title { font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+    .label { font-size: 12px; fill: #55524B; }
+    .small { font-size: 10.5px; fill: #6E695F; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .red { fill: #A62B1F; }
+    .green { fill: #1E5B3A; }
+    .amber { fill: #8A5A00; }
+    .arrow { stroke: #161616; stroke-width: 1.25; fill: none; marker-end: url(#arrow); }
+    .note { stroke: #A62B1F; stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#161616"/></marker>
+  </defs>
+
+  <rect class="paper" width="1200" height="620"/>
+  <text class="ink title" x="40" y="44">ATTRIBUTION FLOW · WHO PAID?</text>
+  <text class="ink small" x="40" y="64">receipt.payer is a label. The answer comes from deltas and settlement.</text>
+  <line x1="40" y1="78" x2="1160" y2="78" stroke="#161616" stroke-width="1"/>
+
+  <!-- stage boxes -->
+  <g>
+    <rect class="box" x="40" y="120" width="180" height="70"/>
+    <text class="ink label" x="56" y="148">tx hash</text>
+    <text class="ink small" x="56" y="168">0x…</text>
+  </g>
+  <g>
+    <rect class="box" x="260" y="120" width="200" height="70"/>
+    <text class="ink label" x="276" y="148">1 · fetch</text>
+    <text class="ink small" x="276" y="168">tx body · receipt · block</text>
+  </g>
+  <g>
+    <rect class="box" x="500" y="120" width="200" height="70"/>
+    <text class="ink label" x="516" y="148">2 · decode 0x53</text>
+    <text class="ink small" x="516" y="168">sender · payer · gas · maxFee</text>
+  </g>
+  <g>
+    <rect class="box" x="740" y="120" width="200" height="70"/>
+    <text class="ink label" x="756" y="148">3 · state at N-1 / N</text>
+    <text class="ink small" x="756" y="168">sender balance · vault locked</text>
+  </g>
+  <g>
+    <rect class="box" x="980" y="120" width="180" height="70"/>
+    <text class="ink label" x="996" y="148">4 · payer logs</text>
+    <text class="ink small" x="996" y="168">reserved · remaining</text>
+  </g>
+
+  <path class="arrow" d="M 220 155 L 260 155"/>
+  <path class="arrow" d="M 460 155 L 500 155"/>
+  <path class="arrow" d="M 700 155 L 740 155"/>
+  <path class="arrow" d="M 940 155 L 980 155"/>
+
+  <!-- down to reconcile -->
+  <path class="arrow" d="M 1070 190 L 1070 240 L 700 240 L 700 280"/>
+  <path class="arrow" d="M 840 190 L 840 240 L 660 240 L 660 280"/>
+
+  <rect class="box" x="380" y="280" width="440" height="110"/>
+  <text class="ink label" x="400" y="308">5 · reconcile</text>
+  <text class="ink small" x="400" y="330">actualFee = gasUsed × effectiveGasPrice</text>
+  <text class="ink small" x="400" y="350">senderDelta  vs  payerVaultDelta (L_prev → L_final)</text>
+  <text class="ink small" x="400" y="370">charged = min(owed, L_prev, L_final)</text>
+
+  <path class="arrow" d="M 600 390 L 600 430"/>
+
+  <!-- classification -->
+  <rect class="box" x="380" y="430" width="440" height="120"/>
+  <text class="ink label" x="400" y="458">6 · classify (never averaged)</text>
+  <text class="ink small green" x="400" y="482">SPONSORED_SUCCESS      sender Δ 0 · vault paid</text>
+  <text class="ink small amber" x="400" y="500">SPONSORED_TARGET_REVERTED  sender Δ 0 · approval log</text>
+  <text class="ink small red" x="400" y="518">SPONSOR_DECLINED_SENDER_PAID  sender Δ = -fee</text>
+  <text class="ink small" x="400" y="536">UNRESOLVED            mixed delta · state unavailable</text>
+
+  <!-- margin note -->
+  <rect class="note" x="40" y="300" width="290" height="90"/>
+  <text class="ink small red" x="56" y="324">Why not receipt.payer?</text>
+  <text class="ink small" x="56" y="344">Observed on Atlantic: a declined</text>
+  <text class="ink small" x="56" y="362">request printed the sponsor as</text>
+  <text class="ink small" x="56" y="380">payer while the sender was charged.</text>
+
+  <rect class="note" x="880" y="300" width="280" height="90"/>
+  <text class="ink small red" x="896" y="324">Why not the shared vault?</text>
+  <text class="ink small" x="896" y="344">One vault funds many txs per block.</text>
+  <text class="ink small" x="896" y="362">Use per-tx logs + the block's</text>
+  <text class="ink small" x="896" y="380">L_prev / L_final settlement math.</text>
+
+  <text class="ink small" x="40" y="590">Every number above is read from the chain or derived from it; unavailable state is reported as unavailable, not guessed.</text>
+</svg>

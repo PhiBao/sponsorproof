@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="SponsorProof architecture: CLI and web inspector share a protocol core over the chain layer to the Atlantic RPC; only the CLI boundary runner holds keys and writes evidence.">
+  <style>
+    .paper { fill: #F4F1EA; }
+    .box { fill: #FAF8F3; stroke: #161616; stroke-width: 1.25; }
+    .sub { fill: none; stroke: #B8B0A0; stroke-width: 1; }
+    .ink { fill: #161616; font-family: 'IBM Plex Mono', monospace; }
+    .title { font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+    .label { font-size: 12px; fill: #55524B; }
+    .small { font-size: 10.5px; fill: #6E695F; }
+    .red { fill: #A62B1F; }
+    .green { fill: #1E5B3A; }
+    .arrow { stroke: #161616; stroke-width: 1.25; fill: none; marker-end: url(#arrow); }
+    .arrow-dash { stroke: #8A5A00; stroke-width: 1.25; stroke-dasharray: 4 3; fill: none; marker-end: url(#arrowAmber); }
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#161616"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A5A00"/></marker>
+  </defs>
+
+  <rect class="paper" x="0" y="0" width="1200" height="640"/>
+  <text class="ink title" x="40" y="44">SPONSORPROOF · COMPONENT BOUNDARIES</text>
+  <text class="ink small" x="40" y="64">one protocol core · two front ends · no backend</text>
+  <line x1="40" y1="78" x2="1160" y2="78" stroke="#161616" stroke-width="1"/>
+
+  <!-- CLI -->
+  <rect class="box" x="40" y="110" width="470" height="250"/>
+  <text class="ink title" x="60" y="140">CLI / SDK  (Node)</text>
+  <rect class="sub" x="60" y="158" width="200" height="42"/>
+  <text class="ink label" x="72" y="184">boundary runner</text>
+  <rect class="sub" x="60" y="212" width="200" height="42"/>
+  <text class="ink label" x="72" y="238">preflight engine</text>
+  <rect class="sub" x="60" y="266" width="200" height="42"/>
+  <text class="ink label" x="72" y="292">attribution engine</text>
+  <rect class="sub" x="60" y="320" width="200" height="26"/>
+  <text class="ink label" x="72" y="338">monitor</text>
+
+  <rect class="box" x="290" y="158" width="190" height="134"/>
+  <text class="ink label" x="304" y="182">protocol core</text>
+  <text class="ink small" x="304" y="202">0x53 codec · digests</text>
+  <text class="ink small" x="304" y="220">PaymentContext ABI</text>
+  <text class="ink small" x="304" y="238">RLP · recover sender</text>
+  <text class="ink small" x="304" y="264">pure · browser-safe</text>
+
+  <!-- keys -->
+  <rect x="60" y="392" width="180" height="52" fill="none" stroke="#A62B1F" stroke-width="1.25"/>
+  <text class="ink small red" x="72" y="414">cohort_75.env / shell env</text>
+  <text class="ink small red" x="72" y="432">keys · gitignored · never logged</text>
+  <path class="arrow" d="M 150 392 L 150 352" stroke="#A62B1F" marker-end="url(#arrow)"/>
+
+  <!-- evidence -->
+  <rect class="sub" x="290" y="320" width="190" height="66"/>
+  <text class="ink label" x="304" y="344">evidence/ (committed)</text>
+  <text class="ink small" x="304" y="362">receipts · snapshots</text>
+  <text class="ink small" x="304" y="378">no secrets</text>
+  <path class="arrow" d="M 260 333 L 290 333"/>
+
+  <!-- web -->
+  <rect class="box" x="690" y="110" width="470" height="250"/>
+  <text class="ink title" x="710" y="140">WEB INSPECTOR  (browser, read-only)</text>
+  <rect class="sub" x="710" y="158" width="130" height="42"/>
+  <text class="ink label" x="722" y="184">Inspect</text>
+  <rect class="sub" x="855" y="158" width="130" height="42"/>
+  <text class="ink label" x="867" y="184">Check</text>
+  <rect class="sub" x="1000" y="158" width="130" height="42"/>
+  <text class="ink label" x="1012" y="184">Pool</text>
+  <text class="ink small" x="710" y="232">imports protocol · chain · preflight · attribution</text>
+  <text class="ink small red" x="710" y="252">never imports keys, fs or the boundary runner</text>
+  <text class="ink small" x="710" y="282">static bundle on Cloudflare Pages</text>
+  <text class="ink small" x="710" y="300">no wallet · no signing · no storage</text>
+
+  <!-- chain layer -->
+  <rect class="box" x="440" y="450" width="320" height="90"/>
+  <text class="ink title" x="460" y="478">CHAIN LAYER</text>
+  <text class="ink small" x="460" y="500">JSON-RPC client · contract ABIs · error mapping</text>
+  <text class="ink small" x="460" y="518">water-level model (M · G · P, labelled unmeasured)</text>
+
+  <path class="arrow" d="M 385 424 L 470 450"/>
+  <path class="arrow" d="M 800 360 L 720 450"/>
+
+  <!-- RPC -->
+  <rect x="470" y="580" width="260" height="40" fill="#161616"/>
+  <text x="490" y="605" fill="#F4F1EA" font-family="'IBM Plex Mono', monospace" font-size="12">public RPC · Atlantic 688689</text>
+  <path class="arrow" d="M 600 540 L 600 580"/>
+
+  <!-- testnet note -->
+  <text class="ink small" x="840" y="596">reads: balances, budgets, vault, receipts, logs</text>
+  <text class="ink small" x="840" y="614">write path exists only in the CLI boundary runner</text>
+
+  <!-- legend -->
+  <rect x="40" y="580" width="14" height="14" fill="none" stroke="#A62B1F"/>
+  <text class="ink small" x="62" y="592">trust boundary</text>
+</svg>
