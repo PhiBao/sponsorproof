@@ -23,7 +23,8 @@
     "web:preview": "vite preview --config web/vite.config.ts",
     "web:typecheck": "tsc -p web/tsconfig.json --noEmit",
     "security:scan": "node scripts/secret-scan.mjs .",
-    "proof-pack": "node scripts/proof-pack.mjs"
+    "proof-pack": "node scripts/proof-pack.mjs",
+    "audit:faucet": "tsx cli/index.ts audit --file evidence/faucet-sponsor-hashes.txt --out docs/AUDIT.md"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

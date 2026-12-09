@@ -121,6 +121,7 @@ export async function checkCommand(args: string[], opts: CommandOptions): Promis
       (s.budgetRemainingWei !== null ? ` · budget ${s.budgetRemainingWei} -> ${s.budgetAfterWei} wei` : '') +
       ` · ${s.blocks} block(s), ${s.warnings} warning(s)`,
   );
+  if (s.reservationsAffordable !== null) console.log(dim(`this budget still affords ${s.reservationsAffordable} reservation(s) at the planned gas limit and fee`));
   console.log(dim(`water level model: ${s.waterLevelWei} wei (${s.waterModelMeasured ? 'measured' : 'not measured'})`));
   return s.ok ? 0 : 1;
 }

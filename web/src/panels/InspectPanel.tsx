@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { explainTx, type Attribution } from '@core/attribution/reconcile.js';
 import { formatGwei, formatPros, shortenHash } from '@core/attribution/report.js';
 import { ATLANTIC_ADDRESSES } from '@core/chain/contracts.js';
 import { ATLANTIC_CHAIN_ID, ATLANTIC_EXPLORER, browserRpc } from '../lib/browserRpc';
 import { LedgerRow, Notice, Section, Stamp } from './shared';
+import './../compare.css';
 import type { StampKind } from './shared';
 
 type State =
@@ -25,12 +26,35 @@ const stampFor = (a: Attribution): StampKind => {
   return 'block';
 };
 
+function ReceiptVsReality({ a }: { a: Attribution }) {
+  const mismatch = Boolean(a.requestedPayer) && a.feeBearer.startsWith('Sender');
+  return (
+    <div className="compare">
+      <div>
+        <h4>Receipt says</h4>
+        <div className="mono claim">payer {a.requestedPayer ? shortenHash(a.requestedPayer, 10, 8) : 'none'}</div>
+        <div className="mono claim">status {a.status === 1 ? 'SUCCESS' : 'REVERTED'}</div>
+      </div>
+      <div>
+        <h4>Reality is</h4>
+        <div className={`mono fact${mismatch ? ' fact-bad' : ''}`}>{a.feeBearer}</div>
+        <div className="mono claim">fee {formatPros(a.actualFeeWei)} PROS</div>
+      </div>
+      <div className="compare-foot">
+        {mismatch ? <Stamp kind="block">misattributed</Stamp> : <Stamp kind="pass">agrees</Stamp>}
+        <span>{mismatch ? 'the named payer did not pay this fee' : 'the named payer is the fee bearer'}</span>
+      </div>
+    </div>
+  );
+}
+
 function ResultView({ a }: { a: Attribution }) {
   if (!a.found) {
     return <Notice kind="error">{a.note ?? 'Receipt not found (pending or dropped).'}</Notice>;
   }
   return (
     <div className="stack">
+      <ReceiptVsReality a={a} />
       <div className="row">
         <Stamp kind={a.status === 1 ? 'pass' : 'block'}>{a.status === 1 ? 'SUCCESS' : 'REVERTED'}</Stamp>
         <Stamp kind={stampFor(a)}>{a.classification.replaceAll('_', ' ')}</Stamp>
@@ -98,6 +122,13 @@ export function InspectPanel() {
   const [hash, setHash] = useState('');
   const [state, setState] = useState<State>({ kind: 'idle' });
 
+  useEffect(() => {
+    const tx = new URLSearchParams(window.location.search).get('tx');
+    if (tx) void inspect(tx);
+    // deep link runs once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const inspect = async (target = hash) => {
     const clean = target.trim();
     if (!/^0x[0-9a-fA-F]{64}$/.test(clean)) {
@@ -114,6 +145,7 @@ export function InspectPanel() {
         explorerUrl: ATLANTIC_EXPLORER,
       });
       setState({ kind: 'result', data });
+      window.history.replaceState(null, '', `?tx=${clean}`);
     } catch (err) {
       setState({ kind: 'error', message: err instanceof Error ? err.message : String(err) });
     }

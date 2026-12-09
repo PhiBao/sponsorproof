@@ -6,6 +6,7 @@ import { checkCommand } from './commands/check.js';
 import { verifyCommand } from './commands/verify.js';
 import { monitorCommand } from './commands/monitor.js';
 import { decodeCommand } from './commands/decode.js';
+import { auditCommand } from './commands/audit.js';
 
 type Handler = (args: string[], opts: { json: boolean; md: boolean }) => Promise<number>;
 
@@ -15,6 +16,7 @@ const COMMANDS: Record<string, Handler> = {
   verify: verifyCommand,
   monitor: monitorCommand,
   decode: decodeCommand,
+  audit: auditCommand,
 };
 
 /** Minimal .env loader: real environment variables win. */
@@ -37,6 +39,7 @@ Commands:
   verify [--broadcast]    Run quota-safe A/B/C boundaries (--check <file> audits a saved run)
   monitor [--watch]       Sponsor pool and budget health
   decode <rawTx>          Decode a raw 0x53 transaction
+  audit <hash...>         Batch-attribute transactions and surface payer/receipt mismatches
 
 Global flags:
   --json                  Machine-readable output

@@ -187,5 +187,7 @@ export function summarize(checks: Check[], ctx: PreflightContext) {
     waterModelMeasured: ctx.water.measured,
     gasLimit: ctx.plan.gasLimit,
     maxFeePerGas: ctx.plan.maxFeePerGas,
+    reservationsAffordable:
+      ctx.challengeBudget && reserve > 0n ? ctx.challengeBudget.remainingWei / reserve : null,
   };
 }

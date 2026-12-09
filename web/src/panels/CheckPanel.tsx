@@ -117,6 +117,7 @@ export function CheckPanel() {
             <LedgerRow label="Budget remaining" value={state.data.summary.budgetRemainingWei === null ? 'n/a' : `${formatPros(state.data.summary.budgetRemainingWei)} PROS`} />
             <LedgerRow label="Budget after" value={state.data.summary.budgetAfterWei === null ? 'n/a' : `${formatPros(state.data.summary.budgetAfterWei)} PROS`} />
             <LedgerRow label="Water level (model)" value={`${formatPros(state.data.summary.waterLevelWei)} PROS · ${state.data.summary.waterModelMeasured ? 'measured' : 'not measured'}`} />
+            <LedgerRow label="Reservations affordable" value={state.data.summary.reservationsAffordable === null ? 'n/a' : String(state.data.summary.reservationsAffordable)} />
             <table className="ledger">
               <thead><tr><th>check</th><th>severity</th><th>detail</th></tr></thead>
               <tbody>
