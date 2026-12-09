@@ -12,6 +12,10 @@ export default function App() {
     <div className="app">
       <header className="masthead">
         <div className="brand">
+          <svg className="mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M8 15 L13 20 L26 6" fill="none" stroke="#1E5B3A" strokeWidth="2.5" strokeLinecap="square" />
+          </svg>
           <span className="wordmark">SponsorProof</span>
           <span className="tag53">0x53</span>
         </div>

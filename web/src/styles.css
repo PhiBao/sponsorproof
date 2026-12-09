@@ -25,7 +25,8 @@ a:hover { text-decoration-thickness: 2px; }
 .app { min-height: 100%; display: flex; flex-direction: column; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s6); }
 
 .masthead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding: var(--s8) 0 var(--s4); }
-.brand { display: flex; align-items: baseline; gap: var(--s3); }
+.brand { display: flex; align-items: center; gap: var(--s3); }
+.mark { flex: none; color: var(--ink); }
 .wordmark { font-family: var(--font-serif); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
 .tag53 { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--ink); padding: 1px 5px; letter-spacing: 0.06em; }
 .net { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-soft); display: flex; align-items: center; gap: var(--s2); }
