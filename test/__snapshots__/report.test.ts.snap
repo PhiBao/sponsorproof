@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`attribution report > renders the declined warmup transaction as a receipt sheet 1`] = `
+"### 0x53 attribution: \`0xa85a89c3a62f7546ea69572665c408f9c711fe137702fb6b61dfd972e5ce2356\`
+
+- Explorer: https://atlantic.pharosscan.xyz/tx/0xa85a89c3a62f7546ea69572665c408f9c711fe137702fb6b61dfd972e5ce2356
+- Block: 34254922 · type \`0x53\` · status REVERTED (0x0)
+
+| Ledger | Value |
+| --- | --- |
+| Sender | \`0x8a34ad8d1b65f8336f7570a9e8e39d597bdec838\` |
+| Requested payer (label only) | \`0x0873e89858d3b08da1b7bd63a8846a12ffdb1356\` |
+| **Fee bearer** | **Sender (0x8a34ad8d1b65f8336f7570a9e8e39d597bdec838)** |
+| **Classification** | **SPONSOR_DECLINED_SENDER_PAID** |
+| Gas limit | 15000000 |
+| Gas used | 31000 |
+| Effective gas price | 1 gwei |
+| Actual fee | 0.000031 PROS |
+| Upfront reserve (gasLimit × maxFee) | 0.015 PROS |
+| Sender balance delta | -0.000031 PROS (adjacent_block_state) |
+| Payer vault delta | 0 PROS |
+
+#### Invariants
+| Check | Expected | Actual | OK |
+| --- | --- | --- | --- |
+| status-consistent | status 0/1 with gas used > 0 | status 0, gasUsed 31000 | yes |
+| receipt-payer-is-requested | receipt/tx payer fields agree | 0x0873e89858d3b08da1b7bd63a8846a12ffdb1356 | yes - Label only: it names the requested payer, not who paid. |
+| sender-charged | sender delta -31000000000000 | -31000000000000 | yes |
+| payer-vault-untouched | vault delta 0 | 0 | yes |
+| reserve-covers-actual | gasLimit*maxFee >= gasUsed*effectiveGasPrice | 15000000000000000 vs 31000000000000 | yes |
+
+#### Warnings
+- Receipt names a payer, but the sender paid. This is the declined-at-execution case."
+`;
