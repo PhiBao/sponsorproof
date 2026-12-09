@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { runBoundaries, type BoundaryAdapter } from '../src/boundary/run.js';
+import { auditSavedRun, runBoundaries, type BoundaryAdapter } from '../src/boundary/run.js';
 import { defaultScenarios, runCalldata } from '../src/boundary/scenarios.js';
 import { toEvidenceJson, evidenceCompleteness } from '../src/boundary/evidence.js';
 import type { Attribution } from '../src/attribution/reconcile.js';
@@ -116,6 +116,30 @@ describe('boundary runner', () => {
     for (const step of run.steps as Array<Parameters<typeof evidenceCompleteness>[0]>) {
       expect(evidenceCompleteness(step).ok).toBe(true);
     }
+  });
+
+  it('audits a saved run and reports each problem', async () => {
+    const adapter = stubAdapter();
+    const run = await runBoundaries({ scenarios, adapter, broadcast: true, explorerUrl: 'https://x' });
+    const receipts: Record<string, { exists: boolean; status: number; type: string }> = {};
+    for (const step of run.steps) {
+      if (step.txHash) receipts[step.txHash] = { exists: true, status: step.status ?? 1, type: '0x53' };
+    }
+    expect(auditSavedRun(run, receipts)).toEqual({ ok: true, problems: [] });
+
+    const control = run.steps.find((s) => s.id === 'b-control')!;
+    const missing = { ...receipts };
+    delete missing[control.txHash!];
+    expect(auditSavedRun(run, missing).problems.join(' ')).toMatch(/not found/);
+
+    const wrongType = { ...receipts, [control.txHash!]: { exists: true, status: 1, type: '0x2' } };
+    expect(auditSavedRun(run, wrongType).problems.join(' ')).toMatch(/not 0x53/);
+
+    const changed = { ...receipts, [control.txHash!]: { exists: true, status: 0, type: '0x53' } };
+    expect(auditSavedRun(run, changed).problems.join(' ')).toMatch(/status changed/);
+
+    const noControl = { ...run, steps: run.steps.filter((s) => s.id !== 'b-control') };
+    expect(auditSavedRun(noControl, receipts).problems.join(' ')).toMatch(/no B control/);
   });
 
   it('stops and fails when an account breaks its role (C approved)', async () => {

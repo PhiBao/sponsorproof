@@ -155,7 +155,17 @@ export async function verifyCommand(args: string[], opts: CommandOptions): Promi
       console.error('usage: sponsorproof verify --check <evidence.json>');
       return 2;
     }
-    const run = JSON.parse(fs.readFileSync(file, 'utf8')) as BoundaryRunResult;
+    if (!fs.existsSync(file)) {
+      console.error(`evidence file not found: ${file}`);
+      return 2;
+    }
+    let run: BoundaryRunResult;
+    try {
+      run = JSON.parse(fs.readFileSync(file, 'utf8')) as BoundaryRunResult;
+    } catch {
+      console.error(`invalid evidence JSON: ${file}`);
+      return 2;
+    }
     const receipts: Record<string, { exists: boolean; status: number; type: string }> = {};
     for (const step of run.steps) {
       if (!step.txHash) continue;
