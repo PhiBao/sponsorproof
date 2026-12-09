@@ -21,12 +21,20 @@ export default function App() {
       </header>
       <nav className="tabs" role="tablist" aria-label="Views">
         {TABS.map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
+          <button
+            key={t}
+            role="tab"
+            id={`tab-${t}`}
+            aria-controls={`panel-${t}`}
+            aria-selected={tab === t}
+            className={tab === t ? 'active' : ''}
+            onClick={() => setTab(t)}
+          >
             {t}
           </button>
         ))}
       </nav>
-      <main>
+      <main id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === 'Inspect' && <InspectPanel />}
         {tab === 'Check' && <CheckPanel />}
         {tab === 'Pool' && <PoolPanel />}

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { ReactNode } from 'react';
 
 export type StampKind = 'pass' | 'warn' | 'block' | 'neutral';
@@ -41,10 +42,11 @@ export function Field({
   placeholder?: string;
   type?: string;
 }) {
+  const id = useId();
   return (
     <div className="field">
-      <label>{label}</label>
-      <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
+      <label htmlFor={id}>{label}</label>
+      <input id={id} type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
     </div>
   );
 }

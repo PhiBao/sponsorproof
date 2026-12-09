@@ -49,7 +49,7 @@ footer { border-top: 1px solid var(--rule); padding: var(--s4) 0 var(--s8); font
 .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule); }
 .sheet-head h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
 .sheet-head .meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
-.sheet-body { padding: var(--s4); }
+.sheet-body { padding: var(--s4); overflow-x: auto; }
 
 .ledger-row { display: flex; align-items: baseline; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px dotted var(--rule); }
 .ledger-row:last-child { border-bottom: none; }
@@ -68,7 +68,7 @@ footer { border-top: 1px solid var(--rule); padding: var(--s4) 0 var(--s8); font
 .stamp-neutral { color: var(--ink-soft); }
 
 .field { display: flex; flex-direction: column; gap: var(--s1); }
-.field label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.field label, .group-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
 .field input, .field select {
   font-family: var(--font-mono); font-size: 13px; padding: var(--s2) var(--s3);
   border: 1px solid var(--rule-strong); background: var(--paper-raised); color: var(--ink);

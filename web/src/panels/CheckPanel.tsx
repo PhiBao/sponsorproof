@@ -79,12 +79,12 @@ export function CheckPanel() {
           <Field label="Max fee (gwei)" value={maxFee} onChange={setMaxFee} />
           <Field label="Max priority fee (gwei)" value={priority} onChange={setPriority} />
           <div className="field">
-            <label>Gas limit</label>
-            <div className="row">
-              <button className={`btn ${gasMode === 'auto' ? '' : 'btn-ghost'}`} onClick={() => setGasMode('auto')} type="button">auto</button>
-              <button className={`btn ${gasMode === 'manual' ? '' : 'btn-ghost'}`} onClick={() => setGasMode('manual')} type="button">manual</button>
+            <span className="group-label" id="gas-label">Gas limit</span>
+            <div className="row" role="group" aria-labelledby="gas-label">
+              <button className={`btn ${gasMode === 'auto' ? '' : 'btn-ghost'}`} aria-pressed={gasMode === 'auto'} onClick={() => setGasMode('auto')} type="button">auto</button>
+              <button className={`btn ${gasMode === 'manual' ? '' : 'btn-ghost'}`} aria-pressed={gasMode === 'manual'} onClick={() => setGasMode('manual')} type="button">manual</button>
               {gasMode === 'manual' ? (
-                <input className="mono" value={gas} onChange={(e) => setGas(e.target.value)} style={{ maxWidth: 160 }} />
+                <input className="mono" aria-label="Manual gas limit" value={gas} onChange={(e) => setGas(e.target.value)} style={{ maxWidth: 160 }} />
               ) : null}
             </div>
           </div>
