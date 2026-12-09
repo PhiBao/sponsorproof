@@ -26,7 +26,7 @@
 - Boundary 2 - A approved, target reverted, sponsor paid: [`0x2c8a8c…baaed`](https://atlantic.pharosscan.xyz/tx/0x2c8a8cda88012270d14153b12f0333b5dfb19df0d372c618c781721a3adbaaed)
 - Account B control (sponsored success): [`0x2775d7…f61c0`](https://atlantic.pharosscan.xyz/tx/0x2775d70c5434fd00079756e5c30ded832fa21f318b4596ef05545243a6af61c0)
 
-Full evidence: [docs/BOUNDARIES.md](docs/BOUNDARIES.md) · [evidence/](evidence/)
+Full evidence: [docs/BOUNDARIES.md](docs/BOUNDARIES.md) · [evidence/](evidence/) · judge runbook: [docs/DEMO.md](docs/DEMO.md)
 
 ---
 
