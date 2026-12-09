@@ -2,6 +2,8 @@ import type { ChallengeBudget, ChallengeConfig, SenderState, VaultState } from '
 import type { WaterLevel } from '../chain/water.js';
 import type { PaymentDecision } from '../chain/contracts.js';
 import type { PreflightPlan } from './plan.js';
+import { payerDigest } from '../protocol/tx53.js';
+import { bytesToHex } from '../protocol/rlp.js';
 
 export type Severity = 'PASS' | 'WARN' | 'BLOCK';
 
@@ -67,7 +69,16 @@ export function runChecks(ctx: PreflightContext): Check[] {
     title: 'Payer is a contract (willPay path)',
     detail: ctx.payerHasCode
       ? 'Contract payer: the node calls willPay(PaymentContext).'
-      : 'EOA payer: payer_data must be a 65-byte ECDSA signature over the payer digest.',
+      : `EOA payer: payer_data must be a 65-byte signature over ${bytesToHex(
+          payerDigest({
+            chainId: plan.chainId,
+            sender: plan.sender,
+            nonce: plan.nonce,
+            maxPriorityFeePerGas: plan.maxPriorityFeePerGas,
+            maxFeePerGas: plan.maxFeePerGas,
+            gasLimit: plan.gasLimit,
+          }),
+        )} (use signPayerAuthorization from the SDK).`,
   });
 
   checks.push({

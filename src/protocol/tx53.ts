@@ -61,32 +61,29 @@ export function payerDigest(input: EoaPayerDigestInput): Uint8Array {
   );
 }
 
-export function signSponsoredTx(tx: SponsoredTxFields, privateKey: Uint8Array): SignedSponsoredTx {
-  const digest = senderDigest(tx);
+interface RawSignature { r: bigint; s: bigint; yParity: number }
+
+function signDigest(digest: Uint8Array, privateKey: Uint8Array): RawSignature {
   const sig64 = secp256k1.sign(digest, privateKey, { lowS: true, prehash: false });
   const sig = secp256k1.Signature.fromBytes(sig64);
   const pub = secp256k1.getPublicKey(privateKey, true);
-  let yParity = -1;
   for (const bit of [0, 1] as const) {
     try {
       const rec = sig.addRecoveryBit(bit).recoverPublicKey(digest).toBytes(true);
-      if (bytesEqual(rec, pub)) {
-        yParity = bit;
-        break;
-      }
+      if (bytesEqual(rec, pub)) return { r: sig.r, s: sig.s, yParity: bit };
     } catch {
       /* try the other parity */
     }
   }
-  if (yParity < 0) throw new Error('could not determine recovery bit');
+  throw new Error('could not determine recovery bit');
+}
+
+export function signSponsoredTx(tx: SponsoredTxFields, privateKey: Uint8Array): SignedSponsoredTx {
+  const digest = senderDigest(tx);
+  const { r, s, yParity } = signDigest(digest, privateKey);
   const raw = concatBytes(
     TYPE_BYTE,
-    rlpEncode([
-      ...payloadFields(tx),
-      numberToBytes(yParity),
-      numberToBytes(sig.r),
-      numberToBytes(sig.s),
-    ]),
+    rlpEncode([...payloadFields(tx), numberToBytes(yParity), numberToBytes(r), numberToBytes(s)]),
   );
   return {
     raw,
@@ -94,10 +91,36 @@ export function signSponsoredTx(tx: SponsoredTxFields, privateKey: Uint8Array): 
     hash: bytesToHex(keccak_256(raw)),
     digest: bytesToHex(digest),
     yParity,
-    r: sig.r,
-    s: sig.s,
+    r,
+    s,
   };
 }
+
+/**
+ * EOA payer authorization: signs the payer digest and returns the 65-byte
+ * `payer_data` (r || s || y_parity) expected for a payer with empty code.
+ */
+export function signPayerAuthorization(
+  input: EoaPayerDigestInput,
+  privateKey: Uint8Array,
+): { payerData: Hex; digest: Hex; yParity: number } {
+  const digest = payerDigest(input);
+  const { r, s, yParity } = signDigest(digest, privateKey);
+  const payerData = bytesToHex(
+    concatBytes(
+      numberToBytes(r).length ? leftPad32(numberToBytes(r)) : new Uint8Array(32),
+      leftPad32(numberToBytes(s)),
+      Uint8Array.of(yParity),
+    ),
+  );
+  return { payerData, digest: bytesToHex(digest), yParity };
+}
+
+const leftPad32 = (b: Uint8Array): Uint8Array => {
+  const out = new Uint8Array(32);
+  out.set(b, 32 - b.length);
+  return out;
+};
 
 export function decodeSponsoredTx(raw: Uint8Array | Hex): SponsoredTx {
   const bytes = typeof raw === 'string' ? hexToBytes(raw) : raw;

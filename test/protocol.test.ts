@@ -14,7 +14,10 @@ import {
   rlpEncode,
   senderDigest,
   signSponsoredTx,
+  signPayerAuthorization,
   addressFromPrivateKey,
+  concatBytes,
+  numberToBytes,
 } from '../src/protocol/index.js';
 import type { RlpItem } from '../src/protocol/index.js';
 
@@ -85,5 +88,32 @@ describe('0x53 golden vector', () => {
     expect(recoverSender(decodeSponsoredTx(signed.raw))).toBe(expected);
     expect(signed.yParity === 0 || signed.yParity === 1).toBe(true);
     expect(bytesToNumber(hexToBytes(signed.hash)).toString(16).length).toBe(64);
+  });
+
+  it('signs a 65-byte EOA payer authorization that recovers to the payer', () => {
+    const priv = secp256k1.utils.randomSecretKey();
+    const payerAddress = addressFromPrivateKey(priv);
+    const input = {
+      chainId: 688689n,
+      sender: VECTOR.sender as `0x${string}`,
+      nonce: 3n,
+      maxPriorityFeePerGas: 0n,
+      maxFeePerGas: 1_000_000_000n,
+      gasLimit: 100_000n,
+    };
+    const { payerData, digest, yParity } = signPayerAuthorization(input, priv);
+    expect((payerData.length - 2) / 2).toBe(65);
+    expect(digest).toBe(bytesToHex(payerDigest(input)));
+    const bytes = hexToBytes(payerData);
+    const r = bytesToNumber(bytes.subarray(0, 32));
+    const s = bytesToNumber(bytes.subarray(32, 64));
+    const v = bytes[64]!;
+    expect(v).toBe(yParity);
+    const pub = secp256k1.Signature.fromBytes(concatBytes(numberToBytes(r), numberToBytes(s)))
+      .addRecoveryBit(v)
+      .recoverPublicKey(hexToBytes(digest))
+      .toBytes(false);
+    const recovered = '0x' + Buffer.from(keccak_256(pub.subarray(1)).subarray(12)).toString('hex');
+    expect(recovered).toBe(payerAddress);
   });
 });
