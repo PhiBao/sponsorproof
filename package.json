@@ -18,17 +18,35 @@
     "test:tx53": "node tools/warmup/tx53.test.mjs",
     "warmup:snapshot": "node tools/warmup/warmup.mjs snapshot",
     "warmup:valid": "node tools/warmup/warmup.mjs valid",
-    "warmup:rejected": "node tools/warmup/warmup.mjs rejected"
+    "warmup:rejected": "node tools/warmup/warmup.mjs rejected",
+    "web:dev": "vite --config web/vite.config.ts",
+    "web:build": "vite build --config web/vite.config.ts",
+    "web:preview": "vite preview --config web/vite.config.ts",
+    "web:typecheck": "tsc -p web/tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
     "@noble/curves": "^2.5.0",
     "@noble/hashes": "^2.5.0",
-    "ethers": "^6.17.0"
+    "ethers": "^6.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

@@ -1,0 +1,36 @@
+:root {
+  /* color */
+  --paper: #f4f1ea;
+  --paper-raised: #faf8f3;
+  --ink: #161616;
+  --ink-soft: #55524b;
+  --ink-faint: #8a857a;
+  --rule: #d8d2c4;
+  --rule-strong: #b8b0a0;
+  --stamp-red: #a62b1f;
+  --stamp-green: #1e5b3a;
+  --stamp-amber: #8a5a00;
+  --link: #1f3a93;
+  --focus: #1f3a93;
+
+  /* type */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --s16: 64px;
+  --s24: 96px;
+
+  /* shape + motion */
+  --radius: 2px;
+  --motion: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --maxw: 1100px;
+}
