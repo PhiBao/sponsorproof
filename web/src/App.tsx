@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Section } from './panels/shared';
 import { InspectPanel } from './panels/InspectPanel';
+import { CheckPanel } from './panels/CheckPanel';
+import { PoolPanel } from './panels/PoolPanel';
 
 const TABS = ['Inspect', 'Check', 'Pool'] as const;
 type Tab = (typeof TABS)[number];
@@ -27,16 +28,8 @@ export default function App() {
       </nav>
       <main>
         {tab === 'Inspect' && <InspectPanel />}
-        {tab === 'Check' && (
-          <Section title="Check" meta="read-only">
-            <p className="muted">Preflight a planned sponsored call. Coming in T16.</p>
-          </Section>
-        )}
-        {tab === 'Pool' && (
-          <Section title="Pool" meta="read-only">
-            <p className="muted">Sponsor vault and budget health. Coming in T16.</p>
-          </Section>
-        )}
+        {tab === 'Check' && <CheckPanel />}
+        {tab === 'Pool' && <PoolPanel />}
       </main>
       <footer>
         <span>Read-only · no keys · public RPC</span>
