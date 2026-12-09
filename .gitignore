@@ -7,6 +7,11 @@ dist/
 build/
 out/
 cache/
+coverage/
+web/dist/
+web/node_modules/
+.wrangler/
+reports/
 *.log
 .DS_Store
 warmup-artifacts/

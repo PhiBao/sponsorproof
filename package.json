@@ -1,18 +1,34 @@
 {
-  "name": "pharos-gasless-toolkit",
-  "version": "0.0.0",
+  "name": "sponsorproof",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "0x53 sponsored-transaction toolkit for Pharos Atlantic Testnet",
+  "description": "The 0x53 sponsorship workbench for Pharos: check before you send, explain after it lands.",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "sponsorproof": "dist/cli/index.js"
+  },
   "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx cli/index.ts",
     "test:tx53": "node tools/warmup/tx53.test.mjs",
     "warmup:snapshot": "node tools/warmup/warmup.mjs snapshot",
     "warmup:valid": "node tools/warmup/warmup.mjs valid",
-    "warmup:rejected": "node tools/warmup/warmup.mjs rejected",
-    "warmup:report": "node tools/warmup/warmup.mjs report"
+    "warmup:rejected": "node tools/warmup/warmup.mjs rejected"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "ethers": "^6.17.0"
   },
   "devDependencies": {
-    "@noble/curves": "^2.5.0",
-    "@noble/hashes": "^2.5.0"
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
