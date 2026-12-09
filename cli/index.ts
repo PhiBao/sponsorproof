@@ -1,11 +1,23 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
 import { explainCommand } from './commands/explain.js';
+import { checkCommand } from './commands/check.js';
 
 type Handler = (args: string[], opts: { json: boolean; md: boolean }) => Promise<number>;
 
 const COMMANDS: Record<string, Handler> = {
   explain: explainCommand,
+  check: checkCommand,
 };
+
+/** Minimal .env loader: real environment variables win. */
+function loadDotEnv(file = '.env'): void {
+  if (!fs.existsSync(file)) return;
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+    if (m && process.env[m[1]!] === undefined) process.env[m[1]!] = m[2]!.trim();
+  }
+}
 
 function help(): void {
   console.log(`SponsorProof - 0x53 sponsorship workbench for Pharos
@@ -14,7 +26,7 @@ Usage: sponsorproof <command> [args] [--json]
 
 Commands:
   explain <txHash>        Attribute the fee of a mined transaction
-  check                   Preflight a planned sponsored call (coming in T09)
+  check                   Preflight a planned sponsored call
   verify                  Run quota-safe A/B/C boundaries (coming in T11)
   monitor                 Sponsor pool and budget health (coming in T13)
   decode <rawTx>          Decode a raw 0x53 transaction (coming later)
@@ -25,6 +37,7 @@ Global flags:
 }
 
 async function main(): Promise<void> {
+  loadDotEnv();
   const argv = process.argv.slice(2);
   const json = argv.includes('--json');
   const md = argv.includes('--md');
