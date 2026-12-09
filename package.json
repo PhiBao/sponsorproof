@@ -23,7 +23,8 @@
     "web:build": "vite build --config web/vite.config.ts",
     "web:preview": "vite preview --config web/vite.config.ts",
     "web:typecheck": "tsc -p web/tsconfig.json --noEmit",
-    "security:scan": "node scripts/secret-scan.mjs ."
+    "security:scan": "node scripts/secret-scan.mjs .",
+    "proof-pack": "node scripts/proof-pack.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
