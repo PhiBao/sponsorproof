@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import { explainCommand } from './commands/explain.js';
+import { redact } from './render.js';
 import { checkCommand } from './commands/check.js';
 import { verifyCommand } from './commands/verify.js';
 import { monitorCommand } from './commands/monitor.js';
@@ -62,6 +63,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  console.error(err instanceof Error ? err.message : err);
+  console.error(redact(err instanceof Error ? err.message : String(err)));
   process.exitCode = 1;
 });

@@ -31,3 +31,11 @@ export function row(label: string, value: string, width = 34): string {
 export function jsonOut(value: unknown): string {
   return JSON.stringify(value, (_k, v) => (typeof v === 'bigint' ? v.toString() : v), 2);
 }
+
+/** Redacts long hex runs (raw transactions, keys) unless explicitly allowed. */
+export function redact(message: string, allowedHashes: string[] = []): string {
+  const allow = new Set(allowedHashes.map((h) => h.toLowerCase()));
+  return message.replace(/(?:0x)?[0-9a-fA-F]{64,}/g, (match) =>
+    allow.has(match.toLowerCase()) ? match : '[REDACTED_HEX]',
+  );
+}
