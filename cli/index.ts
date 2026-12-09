@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { explainCommand } from './commands/explain.js';
 import { checkCommand } from './commands/check.js';
 import { verifyCommand } from './commands/verify.js';
+import { monitorCommand } from './commands/monitor.js';
 
 type Handler = (args: string[], opts: { json: boolean; md: boolean }) => Promise<number>;
 
@@ -10,6 +11,7 @@ const COMMANDS: Record<string, Handler> = {
   explain: explainCommand,
   check: checkCommand,
   verify: verifyCommand,
+  monitor: monitorCommand,
 };
 
 /** Minimal .env loader: real environment variables win. */
@@ -30,7 +32,7 @@ Commands:
   explain <txHash>        Attribute the fee of a mined transaction
   check                   Preflight a planned sponsored call
   verify [--broadcast]    Run quota-safe A/B/C boundaries (--check <file> audits a saved run)
-  monitor                 Sponsor pool and budget health (coming in T13)
+  monitor [--watch]       Sponsor pool and budget health
   decode <rawTx>          Decode a raw 0x53 transaction (coming later)
 
 Global flags:
