@@ -40,7 +40,11 @@ async function waitReceipt(rpc: Rpc, hash: Hex, timeoutMs = 90_000) {
   throw new Error(`timeout waiting for receipt ${hash}`);
 }
 
-export function makeAdapter(rpc: Rpc, wallets: Record<AccountSlot, Wallet>): BoundaryAdapter {
+export function makeAdapter(
+  rpc: Rpc,
+  wallets: Record<AccountSlot, Wallet>,
+  challengeConfig: Awaited<ReturnType<typeof readChallengeConfig>>,
+): BoundaryAdapter {
   return {
     readBudget: async (slot) => {
       const b = await readChallengeBudget(rpc, ATLANTIC_ADDRESSES.challengeSponsor, wallets[slot].address);
@@ -60,7 +64,7 @@ export function makeAdapter(rpc: Rpc, wallets: Record<AccountSlot, Wallet>): Bou
           maxFeePerGas: GWEI,
         },
         ATLANTIC_ADDRESSES,
-        { payerData: step.payerData },
+        { payerData: step.payerData, challengeConfig },
       );
       return {
         ok: r.summary.ok,
@@ -172,7 +176,7 @@ export async function verifyCommand(args: string[], opts: CommandOptions): Promi
     runSelector: config.allowedSelector,
     spoofedSender: wallets.A.address,
   });
-  const adapter = makeAdapter(rpc, wallets);
+  const adapter = makeAdapter(rpc, wallets, config);
   const run = await runBoundaries({
     scenarios,
     adapter,

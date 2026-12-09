@@ -1,0 +1,10 @@
+{
+  "txHash": "0x2775d70c5434fd00079756e5c30ded832fa21f318b4596ef05545243a6af61c0",
+  "sender": "0x39136cd88464cb0877D4E5fcE147Cd7692EFFC89",
+  "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+  "classification": "SPONSORED_SUCCESS",
+  "gasUsed": "34266",
+  "actualFeeWei": "34266000000000",
+  "provenance": "Account B control sent once during the starter-kit exercises on 2026-12-09 and reused. The runner re-reads the receipt and re-attributes it before trusting it."
+}

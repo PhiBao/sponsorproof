@@ -124,8 +124,14 @@ export async function runBoundaries(args: {
     }
 
     try {
-      record.preflight = await adapter.preflight(step);
-      if (!broadcast) {
+      try {
+        record.preflight = await adapter.preflight(step);
+      } catch (err) {
+        record.error = `preflight failed: ${err instanceof Error ? err.message : String(err)}`;
+      }
+      if (record.error) {
+        record.outcome = broadcast ? 'REJECTED_BEFORE_INCLUSION' : 'PREVIEW';
+      } else if (!broadcast) {
         record.outcome = 'PREVIEW';
       } else if (step.mode === 'preflight-only') {
         record.outcome = 'PREFLIGHT_ONLY';

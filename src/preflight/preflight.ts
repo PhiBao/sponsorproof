@@ -25,6 +25,8 @@ export interface PreflightOptions {
   m?: bigint;
   g?: bigint;
   payerData?: `0x${string}`;
+  /** Cached ChallengeSponsor config to avoid four RPC reads per step. */
+  challengeConfig?: import('../chain/contracts.js').ChallengeConfig | null;
 }
 
 export async function runPreflight(
@@ -33,7 +35,9 @@ export async function runPreflight(
   addresses: ChainAddresses,
   options: PreflightOptions = {},
 ): Promise<PreflightResult> {
-  const { plan, challengeConfig, baseFeePerGas } = await buildPlan(rpc, input, addresses);
+  const { plan, challengeConfig, baseFeePerGas } = await buildPlan(rpc, input, addresses, {
+    challengeConfig: options.challengeConfig,
+  });
 
   const [senderState, vault, payerCode, targetCode] = await Promise.all([
     readSenderState(rpc, plan.sender),

@@ -44,13 +44,16 @@ export async function buildPlan(
   rpc: Rpc,
   input: PreflightInput,
   addresses: ChainAddresses,
+  options: { challengeConfig?: ChallengeConfig | null } = {},
 ): Promise<PlanResult> {
   const [blockHex, nonceHex, challengeConfig] = await Promise.all([
     rpc.call<{ baseFeePerGas?: string; gasLimit?: string }>('eth_getBlockByNumber', ['latest', false]),
     rpc.call<string>('eth_getTransactionCount', [input.sender, 'pending']),
-    input.payer.toLowerCase() === addresses.challengeSponsor.toLowerCase()
-      ? readChallengeConfig(rpc, input.payer)
-      : Promise.resolve<ChallengeConfig | null>(null),
+    options.challengeConfig !== undefined
+      ? Promise.resolve(options.challengeConfig)
+      : input.payer.toLowerCase() === addresses.challengeSponsor.toLowerCase()
+        ? readChallengeConfig(rpc, input.payer)
+        : Promise.resolve<ChallengeConfig | null>(null),
   ]);
   const baseFeePerGas = BigInt(blockHex.baseFeePerGas ?? '0x0');
   const value = input.value ?? 0n;
