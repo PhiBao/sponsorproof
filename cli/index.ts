@@ -5,6 +5,7 @@ import { redact } from './render.js';
 import { checkCommand } from './commands/check.js';
 import { verifyCommand } from './commands/verify.js';
 import { monitorCommand } from './commands/monitor.js';
+import { decodeCommand } from './commands/decode.js';
 
 type Handler = (args: string[], opts: { json: boolean; md: boolean }) => Promise<number>;
 
@@ -13,6 +14,7 @@ const COMMANDS: Record<string, Handler> = {
   check: checkCommand,
   verify: verifyCommand,
   monitor: monitorCommand,
+  decode: decodeCommand,
 };
 
 /** Minimal .env loader: real environment variables win. */
@@ -34,7 +36,7 @@ Commands:
   check                   Preflight a planned sponsored call
   verify [--broadcast]    Run quota-safe A/B/C boundaries (--check <file> audits a saved run)
   monitor [--watch]       Sponsor pool and budget health
-  decode <rawTx>          Decode a raw 0x53 transaction (coming later)
+  decode <rawTx>          Decode a raw 0x53 transaction
 
 Global flags:
   --json                  Machine-readable output
