@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/PhiBao/sponsorproof/docs/schemas/attribution.schema.json",
+  "title": "Attribution",
+  "description": "Machine-readable output of `sponsorproof explain --json`. All uint256 values are decimal strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "found", "txHash", "explorerUrl", "blockNumber", "type", "status", "sender", "to",
+    "requestedPayer", "feeBearer", "classification", "gasLimit", "gasUsed",
+    "effectiveGasPrice", "actualFeeWei", "upfrontReserveWei", "senderDeltaWei",
+    "senderDeltaSource", "vaultDeltaWei", "vaultLockedBefore", "vaultLockedAfter",
+    "payerTxCountInBlock", "senderTxCountInBlock", "sponsorLogs", "invariants", "warnings"
+  ],
+  "properties": {
+    "found": { "type": "boolean" },
+    "txHash": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+    "explorerUrl": { "type": ["string", "null"] },
+    "blockNumber": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "type": { "type": ["string", "null"] },
+    "status": { "type": ["integer", "null"], "minimum": 0, "maximum": 1 },
+    "sender": { "type": ["string", "null"] },
+    "to": { "type": ["string", "null"] },
+    "requestedPayer": { "type": ["string", "null"] },
+    "feeBearer": { "type": "string", "minLength": 1 },
+    "classification": {
+      "enum": [
+        "SPONSORED_SUCCESS", "SPONSORED_TARGET_REVERTED", "SPONSOR_DECLINED_SENDER_PAID",
+        "EOA_PAYER", "SELF_PAID_STANDARD", "UNRESOLVED"
+      ]
+    },
+    "gasLimit": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "gasUsed": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "effectiveGasPrice": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "actualFeeWei": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "upfrontReserveWei": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "senderDeltaWei": { "type": ["string", "null"], "pattern": "^-?[0-9]+$" },
+    "senderDeltaSource": { "enum": ["adjacent_block_state", "pre_post_snapshot", "unavailable"] },
+    "vaultDeltaWei": { "type": ["string", "null"], "pattern": "^-?[0-9]+$" },
+    "vaultLockedBefore": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "vaultLockedAfter": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+    "payerTxCountInBlock": { "type": "integer", "minimum": 0 },
+    "senderTxCountInBlock": { "type": "integer", "minimum": 0 },
+    "sponsorLogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "address", "rawTopic0"],
+        "properties": {
+          "kind": { "enum": ["QUOTA_RESERVED", "FAUCET_SPONSORED", "TARGETED_SPONSORED", "UNKNOWN"] },
+          "address": { "type": "string" },
+          "sender": { "type": "string" },
+          "nonce": { "type": "string", "pattern": "^[0-9]+$" },
+          "period": { "type": "string", "pattern": "^[0-9]+$" },
+          "target": { "type": "string" },
+          "reservedWei": { "type": "string", "pattern": "^[0-9]+$" },
+          "remainingWei": { "type": "string", "pattern": "^[0-9]+$" },
+          "rawTopic0": { "type": "string" }
+        }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "expected", "actual", "ok"],
+        "properties": {
+          "name": { "type": "string" },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" },
+          "ok": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "note": { "type": "string" }
+  }
+}

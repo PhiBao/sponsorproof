@@ -1,0 +1,62 @@
+{
+  "found": true,
+  "txHash": "0xa85a89c3a62f7546ea69572665c408f9c711fe137702fb6b61dfd972e5ce2356",
+  "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xa85a89c3a62f7546ea69572665c408f9c711fe137702fb6b61dfd972e5ce2356",
+  "blockNumber": "34254922",
+  "type": "0x53",
+  "status": 0,
+  "sender": "0x8a34ad8d1b65f8336f7570a9e8e39d597bdec838",
+  "to": "0x8a34ad8d1b65f8336f7570a9e8e39d597bdec838",
+  "requestedPayer": "0x0873e89858d3b08da1b7bd63a8846a12ffdb1356",
+  "feeBearer": "Sender (0x8a34ad8d1b65f8336f7570a9e8e39d597bdec838)",
+  "classification": "SPONSOR_DECLINED_SENDER_PAID",
+  "gasLimit": "15000000",
+  "gasUsed": "31000",
+  "effectiveGasPrice": "1000000000",
+  "actualFeeWei": "31000000000000",
+  "upfrontReserveWei": "15000000000000000",
+  "senderDeltaWei": "-31000000000000",
+  "senderDeltaSource": "adjacent_block_state",
+  "vaultDeltaWei": "0",
+  "vaultLockedBefore": "999991842674000000000",
+  "vaultLockedAfter": "999991842674000000000",
+  "payerTxCountInBlock": 1,
+  "senderTxCountInBlock": 1,
+  "sponsorLogs": [],
+  "invariants": [
+    {
+      "name": "status-consistent",
+      "expected": "status 0/1 with gas used > 0",
+      "actual": "status 0, gasUsed 31000",
+      "ok": true
+    },
+    {
+      "name": "receipt-payer-is-requested",
+      "expected": "receipt/tx payer fields agree",
+      "actual": "0x0873e89858d3b08da1b7bd63a8846a12ffdb1356",
+      "ok": true,
+      "note": "Label only: it names the requested payer, not who paid."
+    },
+    {
+      "name": "sender-charged",
+      "expected": "sender delta -31000000000000",
+      "actual": "-31000000000000",
+      "ok": true
+    },
+    {
+      "name": "payer-vault-untouched",
+      "expected": "vault delta 0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "name": "reserve-covers-actual",
+      "expected": "gasLimit*maxFee >= gasUsed*effectiveGasPrice",
+      "actual": "15000000000000000 vs 31000000000000",
+      "ok": true
+    }
+  ],
+  "warnings": [
+    "Receipt names a payer, but the sender paid. This is the declined-at-execution case."
+  ]
+}

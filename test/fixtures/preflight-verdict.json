@@ -1,0 +1,132 @@
+{
+  "plan": {
+    "chainId": "688689",
+    "sender": "0x8A34Ad8D1B65F8336F7570a9E8E39D597bDEc838",
+    "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "value": "0",
+    "nonce": "9",
+    "gasLimit": "34826",
+    "maxFeePerGas": "1000000000",
+    "maxPriorityFeePerGas": "0",
+    "gasSource": "estimate+buffer"
+  },
+  "checks": [
+    {
+      "id": "sender-exists",
+      "severity": "PASS",
+      "title": "Sender account exists (activated)",
+      "detail": "isExist=true at block 34268293, nonce 9, balance 0.019863252 PROS"
+    },
+    {
+      "id": "nonce",
+      "severity": "PASS",
+      "title": "Sender nonce matches the pending nonce",
+      "detail": "planned 9, chain pending 9"
+    },
+    {
+      "id": "base-fee",
+      "severity": "PASS",
+      "title": "maxFeePerGas covers the base fee",
+      "detail": "maxFee 1000000000 wei vs baseFee 1000000000 wei"
+    },
+    {
+      "id": "payer-has-code",
+      "severity": "PASS",
+      "title": "Payer is a contract (willPay path)",
+      "detail": "Contract payer: the node calls willPay(PaymentContext)."
+    },
+    {
+      "id": "vault-funded",
+      "severity": "PASS",
+      "title": "Sponsor vault is at or above the water level",
+      "detail": "locked 409.999143746 PROS vs water 400 PROS (M=1000, G=20000000, P=20000000000 wei; model, not measured)"
+    },
+    {
+      "id": "no-pending-withdrawal",
+      "severity": "PASS",
+      "title": "Sponsor has no pending vault exit",
+      "detail": "none"
+    },
+    {
+      "id": "fee-under-cap",
+      "severity": "PASS",
+      "title": "maxFeePerGas is within the payer gas-price cap",
+      "detail": "1000000000 wei vs cap 20000000000 wei"
+    },
+    {
+      "id": "target-code",
+      "severity": "PASS",
+      "title": "Target has code",
+      "detail": "Contract target."
+    },
+    {
+      "id": "challenge-target-selector",
+      "severity": "PASS",
+      "title": "ChallengeSponsor target and selector match",
+      "detail": "target 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983 (allowed 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983), selector 0xa444f5e9 (allowed 0xa444f5e9)"
+    },
+    {
+      "id": "challenge-gas-cap",
+      "severity": "PASS",
+      "title": "Gas limit is within the sponsor cap",
+      "detail": "34826 vs cap 300000"
+    },
+    {
+      "id": "challenge-value",
+      "severity": "PASS",
+      "title": "ChallengeSponsor requires zero value",
+      "detail": "value 0 wei"
+    },
+    {
+      "id": "sponsor-policy",
+      "severity": "PASS",
+      "title": "Sponsor policy preview",
+      "detail": "Approved. Reserve 0.000034826 PROS, remaining 0.01835 PROS."
+    },
+    {
+      "id": "reservation",
+      "severity": "PASS",
+      "title": "Upfront reservation fits the remaining budget",
+      "detail": "Reserve 0.000034826 PROS; budget 0.01835 -> 0.018315174 PROS."
+    },
+    {
+      "id": "body-simulation",
+      "severity": "PASS",
+      "title": "Target call simulates successfully",
+      "detail": "eth_call returned 0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "reserve-covers-actual-risk",
+      "severity": "PASS",
+      "title": "Worst-case exposure stated",
+      "detail": "If approved, the sponsor reserves at most 0.000034826 PROS; if the target reverts, the payer still owes actual gas."
+    }
+  ],
+  "summary": {
+    "ok": true,
+    "blocks": 0,
+    "warnings": 0,
+    "reserveWei": "34826000000000",
+    "budgetRemainingWei": "18350000000000000",
+    "budgetAfterWei": "18315174000000000",
+    "waterLevelWei": "400000000000000000000",
+    "waterModelMeasured": false,
+    "gasLimit": "34826",
+    "maxFeePerGas": "1000000000",
+    "reservationsAffordable": "526"
+  },
+  "policy": {
+    "decision": 0,
+    "decisionName": "Approved",
+    "approved": true,
+    "reserveWei": "34826000000000",
+    "remainingWei": "18350000000000000"
+  },
+  "body": {
+    "ok": true,
+    "detail": "eth_call returned 0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "willPay": null
+}
