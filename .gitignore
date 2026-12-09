@@ -1,0 +1,12 @@
+cohort_75.env
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+out/
+cache/
+*.log
+.DS_Store
+warmup-artifacts/

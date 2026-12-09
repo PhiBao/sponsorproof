@@ -1,0 +1,18 @@
+{
+  "name": "pharos-gasless-toolkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "0x53 sponsored-transaction toolkit for Pharos Atlantic Testnet",
+  "scripts": {
+    "test:tx53": "node tools/warmup/tx53.test.mjs",
+    "warmup:snapshot": "node tools/warmup/warmup.mjs snapshot",
+    "warmup:valid": "node tools/warmup/warmup.mjs valid",
+    "warmup:rejected": "node tools/warmup/warmup.mjs rejected",
+    "warmup:report": "node tools/warmup/warmup.mjs report"
+  },
+  "devDependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0"
+  }
+}
