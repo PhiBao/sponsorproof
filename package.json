@@ -1,7 +1,6 @@
 {
   "name": "sponsorproof",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "The 0x53 sponsorship workbench for Pharos: check before you send, explain after it lands.",
   "engines": {
@@ -50,5 +49,46 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ]
-  }
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PhiBao/sponsorproof"
+  },
+  "homepage": "https://sponsorproof.pages.dev",
+  "keywords": [
+    "pharos",
+    "sponsored-transactions",
+    "gasless",
+    "0x53",
+    "ethereum",
+    "typescript",
+    "cli"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/src/protocol/index.d.ts",
+      "import": "./dist/src/protocol/index.js"
+    },
+    "./preflight": {
+      "types": "./dist/src/preflight/index.d.ts",
+      "import": "./dist/src/preflight/index.js"
+    },
+    "./attribution": {
+      "types": "./dist/src/attribution/index.d.ts",
+      "import": "./dist/src/attribution/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "dist/cli",
+    "README.md",
+    "LICENSE"
+  ]
 }

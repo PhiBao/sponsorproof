@@ -1,8 +1,13 @@
 # SponsorProof
 
+[![ci](https://github.com/PhiBao/sponsorproof/actions/workflows/ci.yml/badge.svg)](https://github.com/PhiBao/sponsorproof/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-Apache--2.0-161616.svg)](LICENSE)
+
 **The 0x53 sponsorship workbench for Pharos: check before you send, explain after it lands.**
 
 **Live inspector:** https://sponsorproof.pages.dev
+
+![SponsorProof inspector attributing a declined sponsored transaction](docs/web.png)
 
 ### Try it in 60 seconds
 
@@ -77,6 +82,7 @@ What is now possible that was hard before: a developer can reason about who pays
 
 - **Built during the challenge:** the protocol core, chain layer, preflight engine, attribution engine, boundary runner, CLI and web inspector in this repo. The warmup codec (`tools/warmup/`) was written by us earlier in this same repo during Step 1.
 - **Reused:** open-source libraries (ethers, @noble/curves, @noble/hashes, React, Vite, Vitest); the official Pharos sponsored-transaction proposal as the protocol reference; the organizer's starter kit (v0.20.0) as a reference for contract addresses, the ChallengeSponsor policy and challenge mechanics - **no starter-kit code is copied into this product**.
+- **Event window:** 2026-12-07 to 2026-12-19. This repository's first commit is 2026-12-09 (during the event) and all product commits are dated inside the window; no code existed in this repo before the event.
 - **AI tools:** built by an AI coding agent (SubQ) under the founder's direction, with specs and planning kept in the founder's workspace (`~/common/discovery/pharos-gasless-challenge/`). No event-required AI-disclosure format was specified in the Step 2 guide.
 
 ## Architecture
