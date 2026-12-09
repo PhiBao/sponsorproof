@@ -27,6 +27,8 @@ export function runCalldata(selector: Hex, input: bigint): Hex {
 export interface ScenarioAddresses {
   referenceApp: Hex;
   runSelector: Hex;
+  /** The account C tries to name in payerData (normally A). */
+  spoofedSender: Hex;
 }
 
 export const RUN1 = 1n;
@@ -49,7 +51,7 @@ export function defaultScenarios(addr: ScenarioAddresses): ScenarioStep[] {
       to: addr.referenceApp,
       data: runCalldata(addr.runSelector, RUN1),
       value: 0n,
-      payerData: '0x0000000000000000000000008a34ad8d1b65f8336f7570a9e8e39d597bdec8380000000000000000000000000000000000000000000000000000000000000001',
+      payerData: `0x${addr.spoofedSender.slice(2).toLowerCase().padStart(64, '0')}${word(1n)}` as Hex,
       expect: 'declined',
       plannedReserveWei: 0n,
     },

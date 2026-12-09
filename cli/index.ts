@@ -2,12 +2,14 @@
 import fs from 'node:fs';
 import { explainCommand } from './commands/explain.js';
 import { checkCommand } from './commands/check.js';
+import { verifyCommand } from './commands/verify.js';
 
 type Handler = (args: string[], opts: { json: boolean; md: boolean }) => Promise<number>;
 
 const COMMANDS: Record<string, Handler> = {
   explain: explainCommand,
   check: checkCommand,
+  verify: verifyCommand,
 };
 
 /** Minimal .env loader: real environment variables win. */
@@ -27,7 +29,7 @@ Usage: sponsorproof <command> [args] [--json]
 Commands:
   explain <txHash>        Attribute the fee of a mined transaction
   check                   Preflight a planned sponsored call
-  verify                  Run quota-safe A/B/C boundaries (coming in T11)
+  verify [--broadcast]    Run quota-safe A/B/C boundaries (--check <file> audits a saved run)
   monitor                 Sponsor pool and budget health (coming in T13)
   decode <rawTx>          Decode a raw 0x53 transaction (coming later)
 

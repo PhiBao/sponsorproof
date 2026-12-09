@@ -10,11 +10,15 @@ import {
 import { waterLevel } from '../chain/water.js';
 import { buildPlan, type PreflightInput, type PreflightPlan } from './plan.js';
 import { runChecks, summarize, type Check, type PreflightContext } from './checks.js';
+import type { PaymentDecision } from '../chain/contracts.js';
 
 export interface PreflightResult {
   plan: PreflightPlan;
   checks: Check[];
   summary: ReturnType<typeof summarize>;
+  policy: PaymentDecision | null;
+  body: { ok: boolean; detail: string };
+  willPay: boolean | null;
 }
 
 export interface PreflightOptions {
@@ -97,5 +101,5 @@ export async function runPreflight(
   };
 
   const checks = runChecks(ctx);
-  return { plan, checks, summary: summarize(checks, ctx) };
+  return { plan, checks, summary: summarize(checks, ctx), policy, body, willPay };
 }

@@ -6,6 +6,7 @@ import type { ScenarioStep } from '../src/boundary/scenarios.js';
 const addr = {
   referenceApp: '0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983' as const,
   runSelector: '0xa444f5e9' as const,
+  spoofedSender: '0x8A34Ad8D1B65F8336F7570a9E8E39D597bDEc838' as const,
 };
 const budgets = {
   A: 18_500_000_000_000_000n, // 0.0185
