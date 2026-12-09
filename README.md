@@ -35,6 +35,14 @@ Full evidence: [docs/BOUNDARIES.md](docs/BOUNDARIES.md) · [evidence/](evidence/
 
 ---
 
+## The finding
+
+Across the FaucetSponsor's captured history, **8 of 24 sponsored transactions named a sponsor as payer while the sender paid the fee** (0.00026 PROS), and **one request that `willPay` approved still failed on-chain and charged the sender**. The receipt is not the ledger. SponsorProof reconciles both ledgers - quota (reserved upfront as `gasLimit × maxFeePerGas`) and fee (settled as `gasUsed × effectiveGasPrice`) - and refuses to guess when it cannot attribute.
+
+Read it: [docs/AUDIT.md](docs/AUDIT.md) · [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md) · [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md)
+
+---
+
 ## Product
 
 **What it is:** a CLI/SDK and read-only web inspector for Pharos native sponsored transactions (type `0x53`).
